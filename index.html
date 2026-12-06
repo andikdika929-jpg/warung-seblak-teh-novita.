@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Seblak Teh Novita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <h2>Warung Seblak Teh Novita</h2>
+        <nav>
+            <a href="#" onclick="showPage('homePage')">Beranda</a>
+            <a href="#" onclick="showPage('orderPage')">Pesan</a>
+            <button onclick="openLogin()">Login</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- HALAMAN UTAMA -->
+    <section id="homePage">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Warung Seblak Teh Novita</h1>
+                <p>Nikmati seblak dengan berbagai pilihan topping dan level pedas sesuai selera.</p>
+                <button onclick="showPage('orderPage')">Pesan Sekarang</button>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Tentang Kami</h2>
+            <p>
+                Warung Seblak Teh Novita menyediakan berbagai pilihan seblak
+                dengan topping yang beragam dan harga terjangkau.
+                Pelanggan dapat memilih topping dan tingkat kepedasan sesuai keinginan.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Menu Seblak</h2>
+            <div id="menuPreview" class="menu-grid"></div>
+            <button onclick="showPage('orderPage')">Lihat Menu dan Pesan</button>
+        </section>
+    </section>
+
+    <!-- HALAMAN PEMESANAN -->
+    <section id="orderPage" class="page hidden">
+        <h2>Form Pemesanan Seblak</h2>
+
+        <form id="orderForm">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="customerName" placeholder="Masukkan nama pelanggan" required>
+
+            <label>Level Pedas</label>
+            <select id="customerLevel">
+                <option value="Level 0">Level 0</option>
+                <option value="Level 1">Level 1</option>
+                <option value="Level 2">Level 2</option>
+                <option value="Level 3">Level 3</option>
+                <option value="Level 4">Level 4</option>
+                <option value="Level 5">Level 5</option>
+            </select>
+
+            <label>Pilih Topping</label>
+            <div id="toppingList" class="topping-list"></div>
+
+            <div class="total-box">
+                <h3 id="orderTotal">Jumlah: Rp0</h3>
+            </div>
+
+            <button type="submit">Pesan Sekarang</button>
+            <button type="button" class="secondary" onclick="resetOrder()">Reset</button>
+            <button type="button" class="secondary" onclick="backFromOrder()">Kembali</button>
+        </form>
+    </section>
+
+    <!-- HALAMAN ADMIN -->
+    <section id="adminPage" class="page hidden">
+        <div class="dashboard-header">
+            <div>
+                <h2>Dashboard Admin</h2>
+                <p>Selamat datang, Admin</p>
+            </div>
+            <button class="danger" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="adminOrderCount">0</h3>
+                <p>Total Pesanan</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="adminMenuCount">0</h3>
+                <p>Jumlah Menu</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="adminRevenue">Rp0</h3>
+                <p>Total Pendapatan</p>
+            </div>
+        </div>
+
+        <h3>Data Pesanan</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Isi Seblak</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOrders"></tbody>
+            </table>
+        </div>
+
+        <h3>Kelola Menu</h3>
+        <form id="menuForm" class="menu-form">
+            <input type="hidden" id="menuId">
+
+            <label>Nama Menu</label>
+            <input type="text" id="menuName" placeholder="Nama menu" required>
+
+            <label>Harga</label>
+            <input type="number" id="menuPrice" placeholder="Harga" min="1" required>
+
+            <label>Stok</label>
+            <input type="number" id="menuStock" placeholder="Stok" min="0" required>
+
+            <button type="submit">Simpan Menu</button>
+            <button type="button" class="secondary" onclick="resetMenuForm()">Reset</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Menu</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="menuTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- HALAMAN KASIR -->
+    <section id="cashierPage" class="page hidden">
+        <div class="dashboard-header">
+            <div>
+                <h2>Dashboard Kasir</h2>
+                <p>Selamat datang, Kasir</p>
+            </div>
+            <button class="danger" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="cashierOrderCount">0</h3>
+                <p>Total Pesanan</p>
+            </div>
+        </div>
+
+        <button onclick="startCashierOrder()">Tambah Pesanan</button>
+
+        <h3>Riwayat Pesanan</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Isi Seblak</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="cashierOrders"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- MODAL LOGIN -->
+<div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close" onclick="closeLogin()">X</button>
+        <h2>Login Pengguna</h2>
+
+        <form id="loginForm">
+            <label>Username</label>
+            <input type="text" id="loginUsername" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+
+            <label>Login Sebagai</label>
+            <select id="loginRole">
+                <option value="admin">Admin</option>
+                <option value="kasir">Kasir</option>
+            </select>
+
+            <p id="loginError" class="error"></p>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
